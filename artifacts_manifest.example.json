@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "notes": "Copy this file to artifacts_manifest.json and fill uri/sha256 values after uploading large artifacts to Hugging Face Hub, DVC remote, Git LFS, or object storage.",
+  "artifacts": [
+    {
+      "path": "checkpoints/llama_mt_adapter/llama_mt_adapter_v2s_003000.pt",
+      "class": "model-weight",
+      "uri": null,
+      "sha256": null
+    },
+    {
+      "path": "data/wikitext2_train.parquet",
+      "class": "dataset",
+      "uri": null,
+      "sha256": null
+    },
+    {
+      "path": "data/wikitext2_val.parquet",
+      "class": "dataset",
+      "uri": null,
+      "sha256": null
+    }
+  ]
+}

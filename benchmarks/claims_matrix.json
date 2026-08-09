@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "source_of_truth": "RESULTS.md",
+    "allowed_statuses": ["proven", "provisional", "null", "retracted", "inert"],
+    "public_claim_rule": "Only status=proven items may be used as positive public claims without caveats."
+  },
+  "claims": [
+    {
+      "id": "fast_weight_cross_window_recall",
+      "status": "proven",
+      "public_claim_allowed": true,
+      "summary": "Fast-weight state enables cross-window/cross-session associative recall where attention/LoRA have no structural channel.",
+      "evidence_doc": "RESULTS.md",
+      "evidence_section": "PROVEN",
+      "benchmark_doc": "BENCHMARKS.md#cross-window-associative-recall",
+      "ci_suites": ["smoke"],
+      "smoke_commands": [
+        "python -m pytest tests/test_fast_weight_memory.py::test_fast_weight_shape_and_grad tests/test_fast_weight_memory.py::test_fast_weight_is_causal tests/test_fast_weight_memory.py::test_fast_weight_off_by_default -q"
+      ],
+      "full_commands": [
+        "python benchmarks/cross_window_recall.py --seeds 0 1 2"
+      ],
+      "notes": "The full recall score is a benchmark, not a quick unit test."
+    },
+    {
+      "id": "o_series_constant_inference_state",
+      "status": "proven",
+      "public_claim_allowed": true,
+      "summary": "Attention-free O-series/ARR can keep constant-size recurrent inference state instead of an O(T) KV cache.",
+      "evidence_doc": "RESULTS.md",
+      "evidence_section": "PROVEN",
+      "benchmark_doc": "BENCHMARKS.md#state-only-streaming-o1-working-memory-validated",
+      "ci_suites": ["smoke"],
+      "smoke_commands": [
+        "python -m pytest tests/test_long_context_memory.py::test_state_only_memory_is_flat_far_beyond_the_rope_window tests/test_long_context_memory.py::test_state_only_constant_is_independent_of_T -q"
+      ],
+      "full_commands": [
+        "python benchmarks/state_only_streaming.py --steps 512 --max_seq_len 64 --fixed_window"
+      ],
+      "notes": "This claim applies to attention-free O-series inference, not the hybrid M-series."
+    },
+    {
+      "id": "hybrid_m_series_o1_memory",
+      "status": "retracted",
+      "public_claim_allowed": false,
+      "summary": "The hybrid M-series is not O(1) because attention KV cache remains present.",
+      "evidence_doc": "RESULTS.md",
+      "evidence_section": "RETRACTED / NULL / INERT",
+      "benchmark_doc": "BENCHMARKS.md#scaling-to-125m",
+      "smoke_commands": [],
+      "full_commands": [],
+      "notes": "Keep this as a negative guardrail to prevent marketing drift."
+    },
+    {
+      "id": "adapter_ppl_gain_over_lora",
+      "status": "retracted",
+      "public_claim_allowed": false,
+      "summary": "Earlier MT-adapter PPL gains were attributable to LoRA-only training, not MT-LNN.",
+      "evidence_doc": "RESULTS.md",
+      "evidence_section": "RETRACTED / NULL / INERT",
+      "benchmark_doc": "BENCHMARKS.md#attribution-results",
+      "smoke_commands": [],
+      "full_commands": [
+        "python benchmarks/attribution_ablation.py"
+      ],
+      "notes": "Must not appear as a positive claim."
+    },
+    {
+      "id": "consciousness_orch_or_phi",
+      "status": "inert",
+      "public_claim_allowed": false,
+      "summary": "Orch-OR / phi / anesthesia modules are inspiration scaffolding, not a working consciousness metric.",
+      "evidence_doc": "RESULTS.md",
+      "evidence_section": "RETRACTED / NULL / INERT",
+      "benchmark_doc": "BENCHMARKS.md#anesthesia-validation-protocol-avp",
+      "smoke_commands": [],
+      "full_commands": [],
+      "notes": "Keep behind research flags and out of product claims."
+    },
+    {
+      "id": "out_of_window_lm_compression",
+      "status": "null",
+      "public_claim_allowed": false,
+      "summary": "State carry does not currently provide long-context language-modeling gains.",
+      "evidence_doc": "RESULTS.md",
+      "evidence_section": "RETRACTED / NULL / INERT",
+      "benchmark_doc": "BENCHMARKS.md#out-of-window-streaming-on-real-text",
+      "smoke_commands": [],
+      "full_commands": [
+        "python benchmarks/state_carry_train.py"
+      ],
+      "notes": "The state should be described as episodic key-value memory, not compressed distributed context."
+    }
+  ]
+}

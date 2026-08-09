@@ -1,0 +1,87 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mt-lnn"
+version = "0.1.0"
+description = "Microtubule-inspired liquid neural network research code with recurrent memory adapters."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+  "torch>=2.0.0",
+  "numpy>=1.24.0",
+  "datasets>=2.14.0",
+  "tokenizers>=0.15.0",
+  "transformers>=4.40.0",
+  "peft>=0.10.0",
+  "tqdm>=4.65.0",
+  "einops>=0.7.0",
+  "huggingface_hub>=0.22.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0.0",
+  "hypothesis>=6.0.0",
+  "ruff>=0.5.0",
+  "mypy>=1.10.0",
+  "pre-commit>=3.7.0",
+]
+serve = [
+  "fastapi>=0.110.0",
+  "uvicorn[standard]>=0.27.0",
+  "pydantic>=2.0.0",
+  "gradio>=4.0.0",
+]
+train = [
+  "wandb>=0.16.0",
+]
+
+[tool.setuptools]
+packages = ["mt_lnn", "benchmarks", "external_plugins"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [
+  "checkpoints",
+  "data",
+  "artifacts",
+  "scaling_fp32",
+  "kaggle",
+  "kaggle_kernels",
+  "colab",
+  "notebooks",
+]
+
+[tool.ruff.lint]
+# First engineering pass: enforce parser/undefined-name safety without
+# reformatting a research repo that still carries many historical scripts.
+select = ["E9", "F63", "F7", "F82", "I"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+follow_imports = "silent"
+warn_unused_configs = true
+exclude = [
+  "checkpoints/",
+  "data/",
+  "artifacts/",
+  "scaling_fp32/",
+  "kaggle/",
+  "kaggle_kernels/",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+  "slow: long-running test; deselect with -m 'not slow'",
+  "integration: end-to-end test spanning multiple modules",
+]
+filterwarnings = [
+  "ignore:.*Tensor Cores.*:RuntimeWarning",
+]

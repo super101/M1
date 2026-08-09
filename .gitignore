@@ -148,3 +148,7 @@ benchmarks/_legacy.onnx
 
 # Web assets repo (keep separate)
 AwareLiquid-Web/
+
+# Artifact migration manifests generated locally after uploading large files.
+artifacts_manifest.json
+artifacts_inventory.json
