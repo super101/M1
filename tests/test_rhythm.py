@@ -249,7 +249,7 @@ if __name__ == "__main__":
         test_global_rhythm_gradient_flow,
         test_layer_with_rhythm_shapes,
         test_layer_rhythm_buffer_populated,
-        test_layer_rhythm_off_unchanged,
+        test_layer_rhythm_neutral_no_change,
         test_model_with_rhythm_forward,
         test_model_rhythm_diagnostics,
         test_model_rhythm_gradient_flow,

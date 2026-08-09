@@ -715,7 +715,7 @@ if __name__ == "__main__":
         test_stable_trajectory_score_stays_high,
         test_stable_trajectory_is_consistent,
         test_anticorrelated_jump_drops_score,
-        test_anticorrelated_jump_below_threshold,
+        test_first_anticorrelated_jump_below_threshold,
         test_oscillating_trajectory_stays_low,
         test_score_recovers_after_restabilisation,
         test_reset_restores_initial_state,
