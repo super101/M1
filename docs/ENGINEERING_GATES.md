@@ -25,6 +25,10 @@ python scripts/run_claim_matrix.py --suite validate --list
 python scripts/run_claim_matrix.py --suite smoke
 ```
 
+Ruff is intentionally configured as a safety gate only in this pass. Import
+sorting and formatting should land in a dedicated cleanup PR to avoid obscuring
+behavioral changes.
+
 ## Why Mypy Is Script-Only For Now
 
 Package-wide mypy is valuable, but the current core package still has an
